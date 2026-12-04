@@ -27,14 +27,13 @@ public class Statement {
     @Column(name = "statement_id")
     private UUID statementId;
 
-    @NotNull
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id", nullable = false)
-    private UUID clientId;
+    private Client client;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "credit_id", unique = true)
-    private UUID creditId;
+    @JoinColumn(name = "credit_id")
+    private Credit credit;
 
     @NotNull
     @Enumerated(EnumType.STRING)

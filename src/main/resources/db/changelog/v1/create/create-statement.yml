@@ -1,0 +1,67 @@
+databaseChangeLog:
+  - changeSet:
+      id: v1-cre-statement
+      author: barkalovaev
+      changes:
+        - createTable:
+            tableName: statement
+            columns:
+              - column:
+                  name: statement_id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_statement
+              - column:
+                  name: client_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: credit_id
+                  type: uuid
+              - column:
+                  name: status
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: creation_date
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: applied_offer
+                  type: jsonb
+              - column:
+                  name: sign_date
+                  type: timestamp
+              - column:
+                  name: ses_code
+                  type: varchar(10)
+              - column:
+                  name: status_history
+                  type: jsonb
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: statement
+            baseColumnNames: client_id
+            constraintName: fk_statement_client
+            referencedTableName: client
+            referencedColumnNames: client_id
+            onDelete: CASCADE # при удалении клиента удаляются его заявки
+
+        - addForeignKeyConstraint:
+            baseTableName: statement
+            baseColumnNames: credit_id
+            constraintName: fk_statement_credit
+            referencedTableName: credit
+            referencedColumnNames: credit_id
+            onDelete: RESTRICT # нельзя удалить кредит, если на него ссылается заявка
+
+        - addUniqueConstraint:
+            tableName: statement
+            columnNames: credit_id
+            constraintName: uk_statement_credit
