@@ -1,6 +1,7 @@
 package ru.barkalova.deal.model.dto.mapper;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import ru.barkalova.deal.model.dto.*;
 import ru.barkalova.deal.model.entity.Client;
 import ru.barkalova.deal.model.entity.Credit;
@@ -27,6 +28,8 @@ public interface DealMapper {
     }
 
     //маппинг из CreditDto в сущность Credit
+    @Mapping(source = "isInsuranceEnabled", target = "insuranceEnabled")
+    @Mapping(source = "isSalaryClient", target = "salaryClient")
     Credit toCredit(CreditDto creditDto);
 
     //маппинг из сущности клиента и выбранного оффера в ScoringDataDto
