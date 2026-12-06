@@ -222,7 +222,7 @@ class DealServiceImplTest {
 
         when(calculatorRestClient.post()).thenReturn(uriSpec);
         when(uriSpec.uri(anyString())).thenReturn(bodySpec);
-        when(bodySpec.body(any())).thenReturn(bodySpec);
+        when(bodySpec.body(any(LoanStatementRequestDto.class))).thenReturn(bodySpec);
         when(bodySpec.retrieve()).thenReturn(responseSpec);
         when(responseSpec.body(any(ParameterizedTypeReference.class))).thenReturn(mockOffers);
     }
@@ -234,7 +234,7 @@ class DealServiceImplTest {
 
         when(calculatorRestClient.post()).thenReturn(uriSpec);
         when(uriSpec.uri(anyString())).thenReturn(bodySpec);
-        when(bodySpec.body(any())).thenReturn(bodySpec);
+        when(bodySpec.body(any(ScoringDataDto.class))).thenReturn(bodySpec);
         when(bodySpec.retrieve()).thenReturn(responseSpec);
         when(responseSpec.body(CreditDto.class)).thenReturn(creditDto);
     }

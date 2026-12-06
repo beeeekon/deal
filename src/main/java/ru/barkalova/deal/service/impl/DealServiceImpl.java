@@ -53,7 +53,7 @@ public class DealServiceImpl implements DealService {
                 LocalDateTime.now(), ChangeType.AUTOMATIC));
         statement.setStatusHistory(history);
 
-        statementRepository.save(statement);
+        statement = statementRepository.save(statement);
 
 
         log.info("Отправка запроса на /calculator/offers: {}", request);
@@ -90,7 +90,7 @@ public class DealServiceImpl implements DealService {
         statement.setAppliedOffer(offer);
         statement.getStatusHistory().add(new StatementStatusHistoryDto(ApplicationStatus.APPROVED,
                 LocalDateTime.now(), ChangeType.MANUAL));
-        statementRepository.save(statement);
+        statement = statementRepository.save(statement);
 
         ScoringDataDto scoringData = dealMapper.toScoringData(statement.getClient(), offer);
 
@@ -111,7 +111,7 @@ public class DealServiceImpl implements DealService {
         statement.setStatus(ApplicationStatus.CC_APPROVED);
         statement.getStatusHistory().add(new StatementStatusHistoryDto(ApplicationStatus.CC_APPROVED,
                 LocalDateTime.now(), ChangeType.AUTOMATIC));
-        statementRepository.save(statement);
+        statement = statementRepository.save(statement);
 
         log.info("Кредит успешно оформлен для заявки: {}", statement.getStatementId());
     }
