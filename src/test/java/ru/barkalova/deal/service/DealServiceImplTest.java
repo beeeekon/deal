@@ -137,7 +137,7 @@ class DealServiceImplTest {
     }
 
     @Test
-    void selectOffer_ShouldThrowException_WhenStatementNotFound() {
+    void selectOffer_ShouldThrowException_WhenStatementNotFound() {//заявка не найдена
 
         UUID statementId = UUID.randomUUID();
         LoanOfferDto offer = new LoanOfferDto();
@@ -152,6 +152,26 @@ class DealServiceImplTest {
 
         //после ошибки мы кредит не создали
         verify(creditRepository, never()).save(any());
+    }
+
+    @Test
+    void createStatement_ShouldCallCalculatorOffersEndpoint() {//вызывается ли правильный url python
+
+        LoanStatementRequestDto request = createValidRequest();
+        Client client = createValidClient();
+        Statement statement = createValidStatement();
+        List<LoanOfferDto> mockOffers = List.of(new LoanOfferDto());
+
+        when(dealMapper.toClient(request)).thenReturn(client);
+        when(clientRepository.save(any(Client.class))).thenReturn(client);
+        when(statementRepository.save(any(Statement.class))).thenReturn(statement);
+
+        RestClient.RequestBodyUriSpec uriSpec = mockCalculatorOffersResponse(mockOffers);
+
+        dealService.createStatement(request);
+
+        //проверяем что был вызов именно /calculator/offers так он в питоне записан
+        verify(uriSpec).uri("/calculator/offers");
     }
 
     // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!вспомогательные методы !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -208,8 +228,8 @@ class DealServiceImplTest {
         return credit;
     }
 
-    private void mockCalculatorOffersResponse(List<LoanOfferDto> mockOffers) {
-         /*
+    private RestClient.RequestBodyUriSpec mockCalculatorOffersResponse(List<LoanOfferDto> mockOffers) {
+        /*
         * CreditDto creditDto = calculatorRestClient.post()
                 .uri("/calculator/calc")
                 .body(scoringData)
@@ -225,6 +245,8 @@ class DealServiceImplTest {
         when(bodySpec.body(any(LoanStatementRequestDto.class))).thenReturn(bodySpec);
         when(bodySpec.retrieve()).thenReturn(responseSpec);
         when(responseSpec.body(any(ParameterizedTypeReference.class))).thenReturn(mockOffers);
+
+        return uriSpec; //для 4 теста
     }
 
     private void mockCalculatorCalcResponse(CreditDto creditDto) {
