@@ -1,0 +1,55 @@
+databaseChangeLog:
+  - changeSet:
+      id: v1-cre-client
+      author: barkalovaev
+
+      changes:
+        - createTable:
+            tableName: client
+            columns:
+              - column:
+                  name: client_id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_client
+              - column:
+                  name: last_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: middle_name
+                  type: varchar(50)
+              - column:
+                  name: birth_date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintsName: uq_client_email
+              - column:
+                  name: passport_series
+                  type: varchar(4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: passport_number
+                  type: varchar(6)
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: client
+            columnNames: passport_series, passport_number
+            constraintName: uk_passport_series_number
