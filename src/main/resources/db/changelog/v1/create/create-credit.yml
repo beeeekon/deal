@@ -1,0 +1,55 @@
+databaseChangeLog:
+  - changeSet:
+      id: v1-cre-credit
+      author: barkalovaev
+
+      changes:
+        - createTable:
+            tableName: credit
+            columns:
+              - column:
+                  name: credit_id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_credit
+              - column:
+                  name: amount
+                  type: decimal(17,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: term
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: monthly_payment
+                  type: decimal(17,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rate
+                  type: decimal(17,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: psk
+                  type: decimal(17,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payment_schedule
+                  type: jsonb
+                  constraints:
+                    nullable: false
+              - column:
+                  name: insurance_enabled
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: salary_client
+                  type: boolean
+                  constraints:
+                    nullable: false
