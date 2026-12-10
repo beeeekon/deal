@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: v1-upd-client-1796913534
+      author: barkalovaev
+      changes:
+
+        - addColumn:
+            tableName: client
+            columns:
+              - column:
+                  name: passport
+                  type: JSONB
+
+        # удаляем старое ограничение уникальности
+        - dropUniqueConstraint:
+            tableName: client
+            constraintName: uk_passport_series_number
+
+        - dropColumn:
+            tableName: client
+            columnName: passport_series
+        - dropColumn:
+            tableName: client
+            columnName: passport_number
+
+        # создаем уникальный индекс по полям внутри JSONB
+        - sql:
+            dbms: postgresql
+            sql: |
+              CREATE UNIQUE INDEX uk_client_passport_jsonb 
+              ON client ((passport->>'series'), (passport->>'number'));

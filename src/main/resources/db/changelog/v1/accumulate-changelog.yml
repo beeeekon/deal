@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/v1/create/create-client.yml
+  - include:
+      file: db/changelog/v1/create/create-credit.yml
+  - include:
+      file: db/changelog/v1/create/create-statement.yml
+  - include:
+      file: db/changelog/v1/update/001-upd_client.yml
