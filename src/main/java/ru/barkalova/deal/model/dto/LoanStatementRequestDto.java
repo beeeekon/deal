@@ -1,9 +1,6 @@
 package ru.barkalova.deal.model.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -41,8 +38,10 @@ public class LoanStatementRequestDto {
     private LocalDate birthdate;
 
     @NotNull
+    @Size(min = 4, max = 4, message = "Серия паспорта должна быть ровно 4 символа")
     private String passportSeries;
 
     @NotNull
+    @Size(min = 6, max = 6, message = "Номер паспорта должен быть ровно 6 символов")
     private String passportNumber;
 }

@@ -56,7 +56,7 @@ public class DealServiceImpl implements DealService {
         statement = statementRepository.save(statement);
 
 
-        log.info("Отправка запроса на /calculator/offers: {}", request);
+        log.info("Отправка запроса на /calculator/calc для заявки: {}", statement.getStatementId());
         List<LoanOfferDto> offers = calculatorRestClient.post()
                 .uri("/calculator/offers")
                 .body(request)
@@ -95,7 +95,7 @@ public class DealServiceImpl implements DealService {
         ScoringDataDto scoringData = dealMapper.toScoringData(statement.getClient(), offer);
 
 
-        log.info("Отправка запроса на /calculator/calc: {}", scoringData);
+        log.info("Отправка запроса на /calculator/calc для заявки: {}", statement.getStatementId());
         CreditDto creditDto = calculatorRestClient.post()
                 .uri("/calculator/calc")
                 .body(scoringData)

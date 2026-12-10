@@ -8,20 +8,18 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Embeddable
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Passport {
 
     @NotNull
-    @Size(min = 4, max = 4) //есть ли другой способ?
-    @Column(name = "passport_series", nullable = false)
+    @Size(min = 4, max = 4)
     private String series;
 
     @NotNull
     @Size(min = 6, max = 6)
-    @Column(name = "passport_number", nullable = false)
     private String number;
 
 }

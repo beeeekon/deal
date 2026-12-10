@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -58,7 +60,9 @@ public class Client {
     @Column(name = "email", nullable = false, unique = true)
     private String email;
 
-    @Embedded
+    @NotNull
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "passport", columnDefinition = "jsonb", nullable = false)
     private Passport passport;
 
 

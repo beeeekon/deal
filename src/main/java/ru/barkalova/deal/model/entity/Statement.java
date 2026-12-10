@@ -56,6 +56,6 @@ public class Statement {
 
     @NotNull
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "status_history", nullable = false, columnDefinition = "jsonb")
+    @Column(name = "status_history", columnDefinition = "jsonb", nullable = false)
     private List<StatementStatusHistoryDto> statusHistory;
 }
